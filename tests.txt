@@ -1,0 +1,16 @@
+test_ambiguity (test_lab.LabTests.test_ambiguity) ... ok
+test_clean (test_lab.LabTests.test_clean) ... ok
+test_duplicate_conflict_precheck (test_lab.LabTests.test_duplicate_conflict_precheck) ... ok
+test_explicit_cannot_substitute (test_lab.LabTests.test_explicit_cannot_substitute) ... ok
+test_missing_po_difference (test_lab.LabTests.test_missing_po_difference) ... ok
+test_no_invented_evidence (test_lab.LabTests.test_no_invented_evidence) ... ok
+test_payment_never_executes (test_lab.LabTests.test_payment_never_executes) ... ok
+test_replay_has_no_model_calls (test_lab.LabTests.test_replay_has_no_model_calls) ... ok
+test_tool_cap (test_lab.LabTests.test_tool_cap) ... ok
+test_unknown_tool_rejected (test_lab.LabTests.test_unknown_tool_rejected) ... ok
+test_wrong_amount_and_closed (test_lab.LabTests.test_wrong_amount_and_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK

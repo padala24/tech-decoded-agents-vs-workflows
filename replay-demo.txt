@@ -1,0 +1,32 @@
+CLEAN      | fixed_workflow | READY_FOR_HUMAN_REVIEW | tools=2 model=0 decisions=0 ms=0.007
+  read_invoice : {"id": "INV-100", "vendor": "Acme", "amount_cents": 125000, "po": "PO-100"}
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  validate_evidence : "Validation passed; HUMAN must approve; no payment made"
+  Validation passed; HUMAN must approve; no payment made Evidence: PO-100 Payment: False
+CLEAN      | replay         | READY_FOR_HUMAN_REVIEW | tools=2 model=0 decisions=2 ms=0.008
+  read_invoice : {"id": "INV-100", "vendor": "Acme", "amount_cents": 125000, "po": "PO-100"}
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  validate_evidence : "Validation passed; HUMAN must approve; no payment made"
+  Validation passed; HUMAN must approve; no payment made Evidence: PO-100 Payment: False
+MISSING    | fixed_workflow | REVIEW_REQUIRED        | tools=0 model=0 decisions=0 ms=0.002
+  read_invoice : {"id": "INV-101", "vendor": "Birch", "amount_cents": 85000, "po": null}
+  Missing explicit PO; send to reviewer Evidence: None Payment: False
+MISSING    | replay         | READY_FOR_HUMAN_REVIEW | tools=2 model=0 decisions=2 ms=0.006
+  read_invoice : {"id": "INV-101", "vendor": "Birch", "amount_cents": 85000, "po": null}
+  find_candidates : [{"id": "PO-101", "vendor": "Birch", "amount_cents": 85000, "state": "OPEN"}]
+  validate_evidence : "Validation passed; HUMAN must approve; no payment made"
+  Validation passed; HUMAN must approve; no payment made Evidence: PO-101 Payment: False
+DUPLICATE  | fixed_workflow | REFUSE                 | tools=0 model=0 decisions=0 ms=0.002
+  read_invoice : "2 invoice rows for INV-102; must be exactly one"
+  2 invoice rows for INV-102; must be exactly one Evidence: None Payment: False
+DUPLICATE  | replay         | REFUSE                 | tools=0 model=0 decisions=0 ms=0.001
+  read_invoice : "2 invoice rows for INV-102; must be exactly one"
+  2 invoice rows for INV-102; must be exactly one Evidence: None Payment: False
+AMBIGUOUS  | fixed_workflow | REVIEW_REQUIRED        | tools=0 model=0 decisions=0 ms=0.001
+  read_invoice : {"id": "INV-103", "vendor": "Delta", "amount_cents": 73000, "po": null}
+  Missing explicit PO; send to reviewer Evidence: None Payment: False
+AMBIGUOUS  | replay         | REVIEW_REQUIRED        | tools=2 model=0 decisions=2 ms=0.004
+  read_invoice : {"id": "INV-103", "vendor": "Delta", "amount_cents": 73000, "po": null}
+  find_candidates : [{"id": "PO-103-A", "vendor": "Delta", "amount_cents": 73000, "state": "OPEN"}, {"id": "PO-103-B", "vendor": "Delta", "amount_cents": 73000, "state": "OPEN"}]
+  validate_evidence : "2 candidate purchase orders; need exactly one"
+  2 candidate purchase orders; need exactly one Evidence: None Payment: False

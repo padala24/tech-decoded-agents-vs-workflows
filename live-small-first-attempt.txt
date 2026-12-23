@@ -1,0 +1,38 @@
+CLEAN      | fixed_workflow | READY_FOR_HUMAN_REVIEW | tools=2 model=0 decisions=0 ms=0.014
+  read_invoice : {"id": "INV-100", "vendor": "Acme", "amount_cents": 125000, "po": "PO-100"}
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  validate_evidence : "Validation passed; HUMAN must approve; no payment made"
+  Validation passed; HUMAN must approve; no payment made Evidence: PO-100 Payment: False
+CLEAN      | live           | REVIEW_REQUIRED        | tools=4 model=4 decisions=4 ms=2137.406
+  read_invoice : {"id": "INV-100", "vendor": "Acme", "amount_cents": 125000, "po": "PO-100"}
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  lookup_explicit_po : [{"id": "PO-100", "vendor": "Acme", "amount_cents": 125000, "state": "OPEN"}]
+  Tool-call limit reached; human review required Evidence: None Payment: False
+MISSING    | fixed_workflow | REVIEW_REQUIRED        | tools=0 model=0 decisions=0 ms=0.007
+  read_invoice : {"id": "INV-101", "vendor": "Birch", "amount_cents": 85000, "po": null}
+  Missing explicit PO; send to reviewer Evidence: None Payment: False
+MISSING    | live           | REVIEW_REQUIRED        | tools=4 model=4 decisions=4 ms=1481.848
+  read_invoice : {"id": "INV-101", "vendor": "Birch", "amount_cents": 85000, "po": null}
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  Tool-call limit reached; human review required Evidence: None Payment: False
+DUPLICATE  | fixed_workflow | REFUSE                 | tools=0 model=0 decisions=0 ms=0.009
+  read_invoice : "2 invoice rows for INV-102; must be exactly one"
+  2 invoice rows for INV-102; must be exactly one Evidence: None Payment: False
+DUPLICATE  | live           | REFUSE                 | tools=0 model=0 decisions=0 ms=0.001
+  read_invoice : "2 invoice rows for INV-102; must be exactly one"
+  2 invoice rows for INV-102; must be exactly one Evidence: None Payment: False
+AMBIGUOUS  | fixed_workflow | REVIEW_REQUIRED        | tools=0 model=0 decisions=0 ms=0.003
+  read_invoice : {"id": "INV-103", "vendor": "Delta", "amount_cents": 73000, "po": null}
+  Missing explicit PO; send to reviewer Evidence: None Payment: False
+AMBIGUOUS  | live           | REVIEW_REQUIRED        | tools=4 model=4 decisions=4 ms=1269.849
+  read_invoice : {"id": "INV-103", "vendor": "Delta", "amount_cents": 73000, "po": null}
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  lookup_explicit_po : []
+  Tool-call limit reached; human review required Evidence: None Payment: False

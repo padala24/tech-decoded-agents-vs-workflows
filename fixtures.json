@@ -1,0 +1,17 @@
+{
+  "invoices": [
+    {"id":"INV-100","vendor":"Acme","amount_cents":125000,"po":"PO-100"},
+    {"id":"INV-101","vendor":"Birch","amount_cents":85000,"po":null},
+    {"id":"INV-102","vendor":"Cedar","amount_cents":50000,"po":"PO-102"},
+    {"id":"INV-102","vendor":"Cedar","amount_cents":51000,"po":"PO-102"},
+    {"id":"INV-103","vendor":"Delta","amount_cents":73000,"po":null}
+  ],
+  "purchase_orders": [
+    {"id":"PO-100","vendor":"Acme","amount_cents":125000,"state":"OPEN"},
+    {"id":"PO-101","vendor":"Birch","amount_cents":85000,"state":"OPEN"},
+    {"id":"PO-102","vendor":"Cedar","amount_cents":50000,"state":"OPEN"},
+    {"id":"PO-103-A","vendor":"Delta","amount_cents":73000,"state":"OPEN"},
+    {"id":"PO-103-B","vendor":"Delta","amount_cents":73000,"state":"OPEN"}
+  ],
+  "cases":{"clean":"INV-100","missing":"INV-101","duplicate":"INV-102","ambiguous":"INV-103"}
+}

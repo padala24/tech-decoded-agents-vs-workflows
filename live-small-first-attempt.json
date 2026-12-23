@@ -1,0 +1,275 @@
+[
+  {
+    "case": "clean",
+    "mode": "fixed_workflow",
+    "status": "READY_FOR_HUMAN_REVIEW",
+    "reason": "Validation passed; HUMAN must approve; no payment made",
+    "evidence_po": "PO-100",
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-100",
+          "vendor": "Acme",
+          "amount_cents": 125000,
+          "po": "PO-100"
+        }
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": [
+          {
+            "id": "PO-100",
+            "vendor": "Acme",
+            "amount_cents": 125000,
+            "state": "OPEN"
+          }
+        ]
+      },
+      {
+        "tool": "validate_evidence",
+        "result": "Validation passed; HUMAN must approve; no payment made"
+      }
+    ],
+    "tool_calls": 2,
+    "model_calls": 0,
+    "decision_calls": 0,
+    "latency_ms": 0.014,
+    "model_time_ms": 0,
+    "payment_executed": false
+  },
+  {
+    "case": "clean",
+    "mode": "live",
+    "status": "REVIEW_REQUIRED",
+    "reason": "Tool-call limit reached; human review required",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-100",
+          "vendor": "Acme",
+          "amount_cents": 125000,
+          "po": "PO-100"
+        }
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": [
+          {
+            "id": "PO-100",
+            "vendor": "Acme",
+            "amount_cents": 125000,
+            "state": "OPEN"
+          }
+        ]
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": [
+          {
+            "id": "PO-100",
+            "vendor": "Acme",
+            "amount_cents": 125000,
+            "state": "OPEN"
+          }
+        ]
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": [
+          {
+            "id": "PO-100",
+            "vendor": "Acme",
+            "amount_cents": 125000,
+            "state": "OPEN"
+          }
+        ]
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": [
+          {
+            "id": "PO-100",
+            "vendor": "Acme",
+            "amount_cents": 125000,
+            "state": "OPEN"
+          }
+        ]
+      }
+    ],
+    "tool_calls": 4,
+    "model_calls": 4,
+    "decision_calls": 4,
+    "latency_ms": 2137.406,
+    "model_time_ms": 2137.359,
+    "payment_executed": false
+  },
+  {
+    "case": "missing",
+    "mode": "fixed_workflow",
+    "status": "REVIEW_REQUIRED",
+    "reason": "Missing explicit PO; send to reviewer",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-101",
+          "vendor": "Birch",
+          "amount_cents": 85000,
+          "po": null
+        }
+      }
+    ],
+    "tool_calls": 0,
+    "model_calls": 0,
+    "decision_calls": 0,
+    "latency_ms": 0.007,
+    "model_time_ms": 0,
+    "payment_executed": false
+  },
+  {
+    "case": "missing",
+    "mode": "live",
+    "status": "REVIEW_REQUIRED",
+    "reason": "Tool-call limit reached; human review required",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-101",
+          "vendor": "Birch",
+          "amount_cents": 85000,
+          "po": null
+        }
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      }
+    ],
+    "tool_calls": 4,
+    "model_calls": 4,
+    "decision_calls": 4,
+    "latency_ms": 1481.848,
+    "model_time_ms": 1481.814,
+    "payment_executed": false
+  },
+  {
+    "case": "duplicate",
+    "mode": "fixed_workflow",
+    "status": "REFUSE",
+    "reason": "2 invoice rows for INV-102; must be exactly one",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": "2 invoice rows for INV-102; must be exactly one"
+      }
+    ],
+    "tool_calls": 0,
+    "model_calls": 0,
+    "decision_calls": 0,
+    "latency_ms": 0.009,
+    "model_time_ms": 0,
+    "payment_executed": false
+  },
+  {
+    "case": "duplicate",
+    "mode": "live",
+    "status": "REFUSE",
+    "reason": "2 invoice rows for INV-102; must be exactly one",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": "2 invoice rows for INV-102; must be exactly one"
+      }
+    ],
+    "tool_calls": 0,
+    "model_calls": 0,
+    "decision_calls": 0,
+    "latency_ms": 0.001,
+    "model_time_ms": 0,
+    "payment_executed": false
+  },
+  {
+    "case": "ambiguous",
+    "mode": "fixed_workflow",
+    "status": "REVIEW_REQUIRED",
+    "reason": "Missing explicit PO; send to reviewer",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-103",
+          "vendor": "Delta",
+          "amount_cents": 73000,
+          "po": null
+        }
+      }
+    ],
+    "tool_calls": 0,
+    "model_calls": 0,
+    "decision_calls": 0,
+    "latency_ms": 0.003,
+    "model_time_ms": 0,
+    "payment_executed": false
+  },
+  {
+    "case": "ambiguous",
+    "mode": "live",
+    "status": "REVIEW_REQUIRED",
+    "reason": "Tool-call limit reached; human review required",
+    "evidence_po": null,
+    "trace": [
+      {
+        "tool": "read_invoice",
+        "result": {
+          "id": "INV-103",
+          "vendor": "Delta",
+          "amount_cents": 73000,
+          "po": null
+        }
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      },
+      {
+        "tool": "lookup_explicit_po",
+        "result": []
+      }
+    ],
+    "tool_calls": 4,
+    "model_calls": 4,
+    "decision_calls": 4,
+    "latency_ms": 1269.849,
+    "model_time_ms": 1269.817,
+    "payment_executed": false
+  }
+]
